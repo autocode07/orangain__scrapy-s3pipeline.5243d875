@@ -96,18 +96,6 @@ class S3Pipeline:
         # Build object key by replacing variables in object key template.
         object_key = self.object_key_template.format(**self._get_uri_params())
 
-        try:
-            self.strategy.upload_fileobj(f, self.bucket_name, object_key)
-        except UploadError:
-            self.stats.inc_value('pipeline/s3/fail')
-            raise
-        else:
-            self.stats.inc_value('pipeline/s3/success')
-        finally:
-            # Prepare for the next chunk
-            self.chunk_number += len(self.items)
-            self.items = []
-
     def _get_uri_params(self):
         params = {}
         for key in dir(self._spider):
