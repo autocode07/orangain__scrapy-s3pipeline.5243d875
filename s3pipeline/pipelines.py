@@ -79,9 +79,8 @@ class S3Pipeline:
         """
         Callback function when spider is closed.
         """
-        # Upload remained items to S3.
-        self._upload_chunk()
         self._timer_cancel()
+        self._upload_chunk()
 
     def _upload_chunk(self):
         """
