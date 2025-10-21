@@ -124,9 +124,6 @@ class S3Pipeline:
 
         bio = BytesIO()
         f = gzip.GzipFile(mode='wb', fileobj=bio) if self.use_gzip else bio
-
-        # Build file object using ItemExporter
-        exporter = self.exporter_cls(f, encoding='utf-8')
         exporter.start_exporting()
         for item in self.items:
             exporter.export_item(item)
