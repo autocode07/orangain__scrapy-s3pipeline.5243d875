@@ -132,9 +132,6 @@ class S3Pipeline:
             exporter.export_item(item)
         exporter.finish_exporting()
 
-        if f is not bio:
-            f.close()  # Close the file if GzipFile
-
         # Seek to the top of file to be read later
         bio.seek(0)
 
