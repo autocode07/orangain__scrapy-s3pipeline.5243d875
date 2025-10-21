@@ -108,15 +108,6 @@ class S3Pipeline:
             self.chunk_number += len(self.items)
             self.items = []
 
-    def _get_uri_params(self):
-        params = {}
-        for key in dir(self._spider):
-            params[key] = getattr(self._spider, key)
-
-        params['chunk'] = self.chunk_number
-        params['time'] = self.ts
-        return params
-
     def _make_fileobj(self):
         """
         Build file object from items.
