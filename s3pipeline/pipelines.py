@@ -128,8 +128,6 @@ class S3Pipeline:
         # Build file object using ItemExporter
         exporter = self.exporter_cls(f, encoding='utf-8')
         exporter.start_exporting()
-        for item in self.items:
-            exporter.export_item(item)
         exporter.finish_exporting()
 
         if f is not bio:
